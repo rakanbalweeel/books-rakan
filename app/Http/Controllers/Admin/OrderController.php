@@ -44,6 +44,20 @@ class OrderController extends Controller
             'status' => 'required|in:pending,processing,completed,cancelled',
         ]);
 
+        $allowedTransitions = [
+            'pending' => ['processing', 'cancelled'],
+            'processing' => ['completed', 'cancelled'],
+            'completed' => [],
+            'cancelled' => [],
+        ];
+
+        $allowed = $allowedTransitions[$order->status] ?? [];
+
+        if (!in_array($validated['status'], $allowed)) {
+            return redirect()->back()
+                ->with('error', 'Status tidak bisa diubah ke ' . $validated['status'] . '.');
+        }
+
         $order->update($validated);
 
         return redirect()->back()

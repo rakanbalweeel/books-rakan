@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Book;
 use App\Models\Cart;
 use App\Models\Order;
 use App\Models\OrderItem;
@@ -95,5 +96,64 @@ class CheckoutController extends Controller
         $order->load('items.book');
 
         return view('checkout.success', compact('order'));
+    }
+
+    public function directCheckout(Request $request, Book $book)
+    {
+        $validated = $request->validate([
+            'quantity' => 'required|integer|min:1|max:' . $book->stock,
+        ]);
+
+        if (!$book->is_active || $book->stock < 1) {
+            return back()->with('error', 'Buku tidak tersedia.');
+        }
+
+        $quantity = $validated['quantity'];
+
+        return view('checkout.direct', compact('book', 'quantity'));
+    }
+
+    public function storeDirect(Request $request, Book $book)
+    {
+        $validated = $request->validate([
+            'quantity' => 'required|integer|min:1',
+            'shipping_address' => 'required|string|max:500',
+            'phone' => 'required|string|max:20',
+            'notes' => 'nullable|string|max:500',
+        ]);
+
+        if ($book->stock < $validated['quantity']) {
+            return back()->with('error', "Stok buku \"{$book->title}\" tidak mencukupi. Tersedia: {$book->stock}");
+        }
+
+        $order = null;
+
+        DB::transaction(function () use ($validated, $book, &$order) {
+            $quantity = $validated['quantity'];
+            $subtotal = $book->price * $quantity;
+
+            $order = Order::create([
+                'order_number' => Order::generateOrderNumber(),
+                'user_id' => Auth::id(),
+                'total_amount' => $subtotal,
+                'status' => 'pending',
+                'shipping_address' => $validated['shipping_address'],
+                'phone' => $validated['phone'],
+                'payment_method' => 'cod',
+                'notes' => $validated['notes'] ?? null,
+            ]);
+
+            OrderItem::create([
+                'order_id' => $order->id,
+                'book_id' => $book->id,
+                'quantity' => $quantity,
+                'price' => $book->price,
+                'subtotal' => $subtotal,
+            ]);
+
+            $book->decrement('stock', $quantity);
+        });
+
+        return redirect()->route('checkout.success', $order)->with('success', 'Pesanan berhasil dibuat!');
     }
 }

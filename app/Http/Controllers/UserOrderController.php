@@ -32,4 +32,15 @@ class UserOrderController extends Controller
 
         return view('user.order-detail', compact('order'));
     }
+
+    public function invoice(Order $order)
+    {
+        if ($order->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        $order->load('items.book', 'user');
+
+        return view('user.invoice', compact('order'));
+    }
 }

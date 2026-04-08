@@ -1,86 +1,106 @@
 @extends('layouts.admin')
 @section('title', 'Pesanan')
+@section('subtitle', 'Kelola semua pesanan pelanggan')
 
 @section('content')
 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-    <p class="text-sm text-gray-500">Daftar semua pesanan dari user</p>
+    <div class="flex items-center gap-3">
+        <span class="text-xs font-semibold text-slate-400 bg-slate-100 px-3 py-1 rounded-lg">{{ $orders->total() }} pesanan</span>
+    </div>
 </div>
 
 <!-- Filters -->
-<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 mb-5">
+<div class="bg-white rounded-2xl border border-slate-100 p-4 mb-5">
     <form action="{{ route('admin.orders.index') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
-        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari no. order, nama, atau email..."
-               class="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none">
-        <select name="status" class="px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none">
+        <div class="relative flex-1">
+            <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300 text-xs"></i>
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari no. order, nama, atau email..."
+                   class="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition">
+        </div>
+        <select name="status" class="px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition bg-white">
             <option value="">Semua Status</option>
-            <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
-            <option value="processing" {{ request('status') == 'processing' ? 'selected' : '' }}>Processing</option>
-            <option value="completed" {{ request('status') == 'completed' ? 'selected' : '' }}>Completed</option>
-            <option value="cancelled" {{ request('status') == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
+            <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Menunggu</option>
+            <option value="processing" {{ request('status') == 'processing' ? 'selected' : '' }}>Diproses</option>
+            <option value="completed" {{ request('status') == 'completed' ? 'selected' : '' }}>Selesai</option>
+            <option value="cancelled" {{ request('status') == 'cancelled' ? 'selected' : '' }}>Dibatalkan</option>
         </select>
-        <button type="submit" class="bg-gray-800 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-gray-900 transition">
-            <i class="fas fa-search mr-1"></i> Filter
+        <button type="submit" class="bg-slate-900 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-800 transition flex items-center gap-2">
+            <i class="fas fa-search text-[10px]"></i> Filter
         </button>
         @if(request()->hasAny(['search', 'status']))
-            <a href="{{ route('admin.orders.index') }}" class="px-5 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition text-center">Reset</a>
+            <a href="{{ route('admin.orders.index') }}" class="px-5 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50 transition text-center border border-slate-200">Reset</a>
         @endif
     </form>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm border border-gray-100">
+<div class="bg-white rounded-2xl border border-slate-100 overflow-hidden">
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
-            <thead class="bg-gray-50">
-                <tr>
-                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase">#</th>
-                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase">No. Order</th>
-                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Customer</th>
-                    <th class="px-5 py-3 text-center text-xs font-semibold text-gray-500 uppercase">Items</th>
-                    <th class="px-5 py-3 text-right text-xs font-semibold text-gray-500 uppercase">Total</th>
-                    <th class="px-5 py-3 text-center text-xs font-semibold text-gray-500 uppercase">Status</th>
-                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Tanggal</th>
-                    <th class="px-5 py-3 text-center text-xs font-semibold text-gray-500 uppercase">Aksi</th>
+            <thead>
+                <tr class="bg-slate-50/50">
+                    <th class="px-6 py-3.5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-wider">#</th>
+                    <th class="px-6 py-3.5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-wider">No. Order</th>
+                    <th class="px-6 py-3.5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-wider">Customer</th>
+                    <th class="px-6 py-3.5 text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">Items</th>
+                    <th class="px-6 py-3.5 text-right text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total</th>
+                    <th class="px-6 py-3.5 text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">Status</th>
+                    <th class="px-6 py-3.5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tanggal</th>
+                    <th class="px-6 py-3.5 text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100">
+            <tbody class="divide-y divide-slate-50">
                 @forelse($orders as $index => $order)
                 @php
-                    $statusColors = [
-                        'pending' => 'bg-yellow-100 text-yellow-700',
-                        'processing' => 'bg-blue-100 text-blue-700',
-                        'completed' => 'bg-green-100 text-green-700',
-                        'cancelled' => 'bg-red-100 text-red-700',
+                    $statusStyles = [
+                        'pending' => 'bg-amber-50 text-amber-600 border-amber-200',
+                        'processing' => 'bg-blue-50 text-blue-600 border-blue-200',
+                        'completed' => 'bg-emerald-50 text-emerald-600 border-emerald-200',
+                        'cancelled' => 'bg-red-50 text-red-600 border-red-200',
                     ];
+                    $statusLabels = ['pending' => 'Menunggu', 'processing' => 'Diproses', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan'];
                 @endphp
-                <tr class="hover:bg-gray-50">
-                    <td class="px-5 py-3 text-gray-500">{{ $orders->firstItem() + $index }}</td>
-                    <td class="px-5 py-3 font-medium text-gray-900">{{ $order->order_number }}</td>
-                    <td class="px-5 py-3">
-                        <div>
-                            <p class="font-medium text-gray-900">{{ $order->user->name ?? '-' }}</p>
-                            <p class="text-xs text-gray-400">{{ $order->user->email ?? '' }}</p>
+                <tr class="hover:bg-slate-50/50 transition">
+                    <td class="px-6 py-4 text-xs text-slate-400">{{ $orders->firstItem() + $index }}</td>
+                    <td class="px-6 py-4">
+                        <a href="{{ route('admin.orders.show', $order) }}" class="font-semibold text-slate-900 hover:text-primary transition text-[13px]">{{ $order->order_number }}</a>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 bg-gradient-to-br from-slate-100 to-slate-50 rounded-lg flex items-center justify-center text-slate-500 text-[10px] font-bold border border-slate-100">
+                                {{ strtoupper(substr($order->user->name ?? '?', 0, 1)) }}
+                            </div>
+                            <div>
+                                <p class="font-semibold text-slate-900 text-[13px]">{{ $order->user->name ?? '-' }}</p>
+                                <p class="text-[11px] text-slate-400">{{ $order->user->email ?? '' }}</p>
+                            </div>
                         </div>
                     </td>
-                    <td class="px-5 py-3 text-center text-gray-600">{{ $order->items->count() }}</td>
-                    <td class="px-5 py-3 text-right font-medium text-gray-900">Rp {{ number_format($order->total_amount, 0, ',', '.') }}</td>
-                    <td class="px-5 py-3 text-center">
-                        <span class="px-2 py-1 rounded-full text-xs font-medium {{ $statusColors[$order->status] ?? '' }}">
-                            {{ ucfirst($order->status) }}
+                    <td class="px-6 py-4 text-center">
+                        <span class="text-[13px] text-slate-600 font-medium">{{ $order->items->count() }}</span>
+                    </td>
+                    <td class="px-6 py-4 text-right font-semibold text-slate-900 text-[13px]">Rp {{ number_format($order->total_amount, 0, ',', '.') }}</td>
+                    <td class="px-6 py-4 text-center">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold border {{ $statusStyles[$order->status] ?? '' }}">
+                            {{ $statusLabels[$order->status] ?? ucfirst($order->status) }}
                         </span>
                     </td>
-                    <td class="px-5 py-3 text-gray-500">{{ $order->created_at->format('d M Y') }}</td>
-                    <td class="px-5 py-3 text-center">
+                    <td class="px-6 py-4 text-[13px] text-slate-400">{{ $order->created_at->format('d M Y') }}</td>
+                    <td class="px-6 py-4 text-center">
                         <a href="{{ route('admin.orders.show', $order) }}"
-                           class="text-blue-500 hover:text-blue-700 p-1.5 rounded hover:bg-blue-50 transition" title="Detail">
-                            <i class="fas fa-eye"></i>
+                           class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition" title="Detail">
+                            <i class="fas fa-eye text-xs"></i>
                         </a>
                     </td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="8" class="px-5 py-8 text-center text-gray-400">
-                        <i class="fas fa-shopping-cart text-3xl mb-2"></i>
-                        <p>Belum ada pesanan.</p>
+                    <td colspan="8" class="px-6 py-14 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center mb-3">
+                                <i class="fas fa-shopping-cart text-slate-300 text-xl"></i>
+                            </div>
+                            <p class="text-sm font-medium text-slate-400">Belum ada pesanan</p>
+                        </div>
                     </td>
                 </tr>
                 @endforelse
@@ -88,7 +108,7 @@
         </table>
     </div>
     @if($orders->hasPages())
-    <div class="px-5 py-4 border-t border-gray-100">
+    <div class="px-6 py-4 border-t border-slate-100">
         {{ $orders->links() }}
     </div>
     @endif

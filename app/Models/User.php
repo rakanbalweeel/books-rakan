@@ -39,6 +39,11 @@ class User extends Authenticatable
         return $this->hasOne(Cart::class);
     }
 
+    public function chatMessages()
+    {
+        return $this->hasMany(ChatMessage::class);
+    }
+
     /**
      * The attributes that should be hidden for serialization.
      *

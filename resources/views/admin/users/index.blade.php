@@ -1,46 +1,51 @@
 @extends('layouts.admin')
 @section('title', 'Daftar User')
+@section('subtitle', 'Kelola pengguna yang terdaftar')
 
 @section('content')
 <div class="mb-6">
-    <p class="text-sm text-gray-500">Daftar semua user yang terdaftar</p>
+    <span class="text-xs font-semibold text-slate-400 bg-slate-100 px-3 py-1 rounded-lg">{{ $users->total() }} user</span>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm border border-gray-100">
+<div class="bg-white rounded-2xl border border-slate-100 overflow-hidden">
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
-            <thead class="bg-gray-50">
-                <tr>
-                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase w-12">#</th>
-                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Nama</th>
-                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Email</th>
-                    <th class="px-5 py-3 text-center text-xs font-semibold text-gray-500 uppercase">Total Pesanan</th>
-                    <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Tanggal Daftar</th>
+            <thead>
+                <tr class="bg-slate-50/50">
+                    <th class="px-6 py-3.5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-wider w-12">#</th>
+                    <th class="px-6 py-3.5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nama</th>
+                    <th class="px-6 py-3.5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-wider">Email</th>
+                    <th class="px-6 py-3.5 text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Pesanan</th>
+                    <th class="px-6 py-3.5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tanggal Daftar</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100">
+            <tbody class="divide-y divide-slate-50">
                 @forelse($users as $index => $user)
-                <tr class="hover:bg-gray-50">
-                    <td class="px-5 py-3 text-gray-500">{{ $users->firstItem() + $index }}</td>
-                    <td class="px-5 py-3">
+                <tr class="hover:bg-slate-50/50 transition">
+                    <td class="px-6 py-4 text-xs text-slate-400">{{ $users->firstItem() + $index }}</td>
+                    <td class="px-6 py-4">
                         <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-primary text-sm font-bold">
+                            <div class="w-9 h-9 bg-gradient-to-br from-primary/10 to-primary/5 rounded-xl flex items-center justify-center text-primary text-xs font-bold border border-primary/10">
                                 {{ strtoupper(substr($user->name, 0, 1)) }}
                             </div>
-                            <span class="font-medium text-gray-900">{{ $user->name }}</span>
+                            <span class="font-semibold text-slate-900 text-[13px]">{{ $user->name }}</span>
                         </div>
                     </td>
-                    <td class="px-5 py-3 text-gray-600">{{ $user->email }}</td>
-                    <td class="px-5 py-3 text-center">
-                        <span class="bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full text-xs font-medium">{{ $user->orders_count }}</span>
+                    <td class="px-6 py-4 text-[13px] text-slate-500">{{ $user->email }}</td>
+                    <td class="px-6 py-4 text-center">
+                        <span class="inline-flex items-center bg-blue-50 text-blue-600 px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-blue-100">{{ $user->orders_count }}</span>
                     </td>
-                    <td class="px-5 py-3 text-gray-500">{{ $user->created_at->format('d M Y, H:i') }}</td>
+                    <td class="px-6 py-4 text-[13px] text-slate-400">{{ $user->created_at->format('d M Y, H:i') }}</td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5" class="px-5 py-8 text-center text-gray-400">
-                        <i class="fas fa-users text-3xl mb-2"></i>
-                        <p>Belum ada user terdaftar.</p>
+                    <td colspan="5" class="px-6 py-14 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center mb-3">
+                                <i class="fas fa-users text-slate-300 text-xl"></i>
+                            </div>
+                            <p class="text-sm font-medium text-slate-400">Belum ada user terdaftar</p>
+                        </div>
                     </td>
                 </tr>
                 @endforelse
@@ -48,7 +53,7 @@
         </table>
     </div>
     @if($users->hasPages())
-    <div class="px-5 py-4 border-t border-gray-100">
+    <div class="px-6 py-4 border-t border-slate-100">
         {{ $users->links() }}
     </div>
     @endif

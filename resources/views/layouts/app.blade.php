@@ -119,9 +119,9 @@
                                 </div>
                                 @endif
                                 <div class="border-t border-gray-100 pt-1">
-                                    <form action="{{ route('logout') }}" method="POST">
+                                    <form action="{{ route('logout') }}" method="POST" id="logoutForm">
                                         @csrf
-                                        <button type="submit" class="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition"><i class="fas fa-sign-out-alt w-4 text-xs"></i>Keluar</button>
+                                        <button type="button" onclick="document.getElementById('logoutModal').classList.remove('hidden')" class="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition"><i class="fas fa-sign-out-alt w-4 text-xs"></i>Keluar</button>
                                     </form>
                                 </div>
                             </div>
@@ -281,6 +281,41 @@
             });
         }, 5000);
     </script>
+    <!-- Logout Confirmation Modal -->
+    @auth
+    <div id="logoutModal" class="hidden fixed inset-0 z-[99] flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="document.getElementById('logoutModal').classList.add('hidden')"></div>
+        <div class="relative bg-white rounded-2xl p-6 w-[340px] shadow-2xl mx-4" style="animation: fadeIn 0.2s ease-out">
+            <div class="text-center">
+                <div class="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-sign-out-alt text-xl text-red-500"></i>
+                </div>
+                <h3 class="text-base font-semibold text-gray-900 mb-1">Yakin ingin keluar?</h3>
+                <p class="text-sm text-gray-400">Anda akan keluar dari akun WellBooks</p>
+            </div>
+            <div class="flex gap-3 mt-6">
+                <button onclick="document.getElementById('logoutModal').classList.add('hidden')" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 transition">Batal</button>
+                <button onclick="document.getElementById('logoutForm').submit()" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-medium text-white bg-red-500 hover:bg-red-600 transition">Ya, Keluar</button>
+            </div>
+        </div>
+    </div>
+    @endauth
+
+    {{-- Floating Chat Button --}}
+    @auth
+        @if(!auth()->user()->isAdmin())
+        <a href="{{ route('user.chat') }}" class="fixed bottom-6 right-6 z-50 group" title="Chat dengan Admin">
+            <div class="w-14 h-14 bg-primary hover:bg-primary-dark rounded-full flex items-center justify-center text-white shadow-lg shadow-primary/30 transition-all hover:scale-110">
+                <i class="fas fa-comments text-lg"></i>
+            </div>
+            @php $floatUnread = \App\Models\ChatMessage::where('user_id', auth()->id())->where('sender_type', 'admin')->where('is_read', false)->count(); @endphp
+            @if($floatUnread > 0)
+                <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center border-2 border-white animate-pulse">{{ $floatUnread }}</span>
+            @endif
+        </a>
+        @endif
+    @endauth
+
     @stack('scripts')
 </body>
 </html>
