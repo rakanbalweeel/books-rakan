@@ -72,7 +72,7 @@
                             <i class="fas fa-arrow-right text-[8px]"></i>
                         </span>
                     </div>
-                    <h1 class="font-playfair text-4xl md:text-5xl lg:text-[3.75rem] font-bold text-gray-900 leading-[1.12] mb-6">
+                    <h1 class="text-4xl md:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight text-gray-900 leading-[1.12] mb-6">
                         Temukan Buku<br>
                         <span class="text-gradient relative">
                             Favoritmu
@@ -221,7 +221,7 @@
                 <p class="text-primary font-semibold text-sm mb-2 flex items-center justify-center gap-2">
                     <span class="w-8 h-px bg-primary/40"></span> Jelajahi Kategori <span class="w-8 h-px bg-primary/40"></span>
                 </p>
-                <h2 class="font-playfair text-2xl md:text-3xl font-bold text-gray-900">Pilih Genre Favoritmu</h2>
+                <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-gray-900">Pilih Genre Favoritmu</h2>
             </div>
             <div class="flex flex-wrap justify-center gap-3">
                 @php
@@ -254,7 +254,7 @@
                     <p class="text-primary font-semibold text-sm mb-2 flex items-center gap-2">
                         <span class="w-8 h-px bg-primary"></span> Koleksi Populer
                     </p>
-                    <h2 class="font-playfair text-3xl md:text-4xl font-bold text-gray-900">Favorit Pelanggan</h2>
+                    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">Favorit Pelanggan</h2>
                     <p class="text-gray-400 text-sm mt-2 max-w-md">Buku-buku pilihan yang paling digemari oleh pelanggan kami</p>
                 </div>
                 <a href="{{ route('shop.index') }}" class="hidden sm:inline-flex items-center gap-2 bg-gray-900 text-white hover:bg-primary px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-300 shadow-sm hover:shadow-lg group">
@@ -263,46 +263,35 @@
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-7">
-                @php
-                $favouriteBooks = [
-                    ['title' => 'Mystery of The Dark Village', 'author' => 'John Steinback', 'price' => 'Rp 131.610', 'old_price' => '', 'color' => 'from-emerald-50 via-green-50 to-teal-100', 'icon' => 'fa-tree', 'icon_color' => 'text-green-500', 'badge_color' => 'bg-emerald-500', 'sale' => false, 'rating' => '4.8'],
-                    ['title' => 'Our Family Mysteries Ever', 'author' => 'James Patterson', 'price' => 'Rp 59.000', 'old_price' => 'Rp 89.000', 'color' => 'from-orange-50 via-amber-50 to-red-50', 'icon' => 'fa-users', 'icon_color' => 'text-orange-400', 'badge_color' => 'bg-orange-500', 'sale' => true, 'rating' => '4.9'],
-                    ['title' => 'Secrets of the Nobel Quilt', 'author' => 'Ernest Hemingway', 'price' => 'Rp 71.650', 'old_price' => '', 'color' => 'from-amber-50 via-yellow-50 to-orange-50', 'icon' => 'fa-feather-pointed', 'icon_color' => 'text-amber-500', 'badge_color' => 'bg-amber-500', 'sale' => false, 'rating' => '4.7'],
-                    ['title' => 'Kaleidoscope Chronicles', 'author' => 'Michael Crichton', 'price' => 'Rp 130.750', 'old_price' => 'Rp 199.000', 'color' => 'from-violet-50 via-purple-50 to-fuchsia-50', 'icon' => 'fa-wand-magic-sparkles', 'icon_color' => 'text-violet-400', 'badge_color' => 'bg-violet-500', 'sale' => true, 'rating' => '4.6'],
-                ];
-                @endphp
-
-                @foreach($favouriteBooks as $book)
-                <div class="book-card-v2 group cursor-pointer bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
-                    <div class="relative bg-gradient-to-br {{ $book['color'] }} p-6 md:p-8 aspect-[3/4] flex items-center justify-center overflow-hidden">
-                        @if($book['sale'])
+                @foreach($books->take(4) as $book)
+                <a href="{{ route('shop.show', $book->slug) }}" class="book-card-v2 group cursor-pointer bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                    <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 aspect-[3/4] flex items-center justify-center overflow-hidden">
+                        @if($book->old_price)
                         <span class="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold px-3 py-1.5 rounded-xl shadow-md z-10 shimmer">
                             <i class="fas fa-bolt mr-1"></i>SALE
                         </span>
                         @endif
-                        <span class="absolute top-3 right-3 bg-white/80 backdrop-blur-sm text-gray-600 text-[10px] font-semibold px-2 py-1 rounded-lg flex items-center gap-1">
-                            <i class="fas fa-star text-amber-400 text-[8px]"></i> {{ $book['rating'] }}
-                        </span>
-                        <!-- Decorative circles -->
-                        <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full border border-current opacity-5"></div>
-                        <div class="absolute -bottom-4 -left-4 w-16 h-16 rounded-full border border-current opacity-5"></div>
-                        <i class="fas {{ $book['icon'] }} text-7xl {{ $book['icon_color'] }} opacity-30 book-cover-icon"></i>
+                        @if($book->cover_image)
+                            <img src="{{ asset('storage/' . $book->cover_image) }}" alt="{{ $book->title }}" class="absolute inset-0 w-full h-full object-cover">
+                        @else
+                            <i class="fas fa-book text-7xl text-gray-300 opacity-30"></i>
+                        @endif
                         <!-- Add to cart on hover -->
                         <div class="add-cart-btn absolute bottom-4 left-4 right-4">
-                            <a href="{{ route('shop.index') }}" class="w-full bg-white/90 backdrop-blur-sm text-gray-900 hover:bg-primary hover:text-white text-xs font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition shadow-lg">
+                            <span class="w-full bg-white/90 backdrop-blur-sm text-gray-900 hover:bg-primary hover:text-white text-xs font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition shadow-lg">
                                 <i class="fas fa-eye text-[10px]"></i> Lihat Detail
-                            </a>
+                            </span>
                         </div>
                     </div>
                     <div class="p-4 md:p-5">
-                        <p class="text-[11px] text-gray-400 mb-1.5 font-medium uppercase tracking-wide">{{ $book['author'] }}</p>
-                        <h3 class="text-sm font-semibold text-gray-900 mb-3 leading-snug line-clamp-2 group-hover:text-primary transition">{{ $book['title'] }}</h3>
+                        <p class="text-[11px] text-gray-400 mb-1.5 font-medium uppercase tracking-wide">{{ $book->author }}</p>
+                        <h3 class="text-sm font-semibold text-gray-900 mb-3 leading-snug line-clamp-2 group-hover:text-primary transition">{{ $book->title }}</h3>
                         <div class="flex items-center justify-between pt-2 border-t border-gray-50">
                             <div>
-                                @if($book['old_price'])
-                                <span class="text-[11px] text-gray-400 line-through block">{{ $book['old_price'] }}</span>
+                                @if($book->old_price)
+                                <span class="text-[11px] text-gray-400 line-through block">Rp {{ number_format($book->old_price, 0, ',', '.') }}</span>
                                 @endif
-                                <span class="text-sm font-bold text-primary">{{ $book['price'] }}</span>
+                                <span class="text-sm font-bold text-primary">Rp {{ number_format($book->price, 0, ',', '.') }}</span>
                             </div>
                             <div class="star-rating flex gap-0.5">
                                 @for($i = 0; $i < 5; $i++)
@@ -311,7 +300,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </a>
                 @endforeach
             </div>
 
@@ -337,7 +326,7 @@
                         <span class="inline-flex items-center gap-1.5 bg-primary/20 text-primary text-xs font-bold px-4 py-1.5 rounded-full mb-4 border border-primary/10">
                             <i class="fas fa-fire text-[10px] animate-pulse"></i> PROMO SPESIAL
                         </span>
-                        <h3 class="font-playfair text-3xl md:text-4xl font-bold text-white mb-2">Diskon Besar</h3>
+                        <h3 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-2">Diskon Besar</h3>
                         <p class="text-gray-400 text-sm">Hemat hingga <span class="text-primary font-bold text-2xl">55%</span></p>
                         <span class="inline-flex items-center gap-2 text-sm text-white/60 mt-5 group-hover:text-white transition-all bg-white/5 px-4 py-2 rounded-xl border border-white/10 group-hover:border-white/20">
                             Belanja Sekarang <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
@@ -351,7 +340,7 @@
                         <span class="inline-flex items-center gap-1.5 bg-primary/10 text-primary text-xs font-bold px-4 py-1.5 rounded-full mb-4 border border-primary/5">
                             <i class="fas fa-layer-group text-[10px]"></i> SET BUKU
                         </span>
-                        <p class="font-playfair text-3xl md:text-4xl font-bold text-gray-900">Mulai Rp10.000</p>
+                        <p class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">Mulai Rp10.000</p>
                         <p class="text-gray-500 text-sm mt-2">Buku berkualitas harga terjangkau</p>
                         <span class="inline-flex items-center gap-2 text-sm text-gray-500 mt-5 group-hover:text-primary transition-all bg-white/50 px-4 py-2 rounded-xl border border-gray-200/50 group-hover:border-primary/20">
                             Lihat Koleksi <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
@@ -383,7 +372,7 @@
                     <p class="text-primary font-semibold text-sm mb-2 flex items-center gap-2">
                         <span class="w-8 h-px bg-primary"></span> Paling Diminati
                     </p>
-                    <h2 class="font-playfair text-3xl md:text-4xl font-bold text-gray-900">Buku Terlaris</h2>
+                    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">Buku Terlaris</h2>
                     <p class="text-gray-400 text-sm mt-2 max-w-md">Buku-buku yang sedang trending dan paling banyak dibeli</p>
                 </div>
                 <a href="{{ route('shop.index') }}" class="hidden sm:inline-flex items-center gap-2 bg-gray-900 text-white hover:bg-primary px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-300 shadow-sm hover:shadow-lg group">
@@ -392,54 +381,46 @@
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-7">
-                @php
-                $bestsellingBooks = [
-                    ['title' => 'Our Family Mysteries Ever', 'author' => 'James Patterson', 'price' => 'Rp 59.000', 'old_price' => 'Rp 80.000', 'color' => 'from-orange-50 via-amber-50 to-red-50', 'icon' => 'fa-users', 'icon_color' => 'text-orange-400', 'sale' => true, 'rating' => '4.9', 'sold' => '1.2K'],
-                    ['title' => 'Kaleidoscope Chronicles', 'author' => 'Michael Crichton', 'price' => 'Rp 130.750', 'old_price' => 'Rp 190.000', 'color' => 'from-violet-50 via-purple-50 to-fuchsia-50', 'icon' => 'fa-wand-magic-sparkles', 'icon_color' => 'text-violet-400', 'sale' => true, 'rating' => '4.8', 'sold' => '980'],
-                    ['title' => 'First Love Shadows of Nebula', 'author' => 'John Grisham', 'price' => 'Rp 92.600', 'old_price' => '', 'color' => 'from-pink-50 via-rose-50 to-red-50', 'icon' => 'fa-heart', 'icon_color' => 'text-pink-400', 'sale' => false, 'rating' => '4.7', 'sold' => '850'],
-                    ['title' => 'Love in Bloom Timeless Wisdom', 'author' => 'Octavia E. Butler', 'price' => 'Rp 92.600', 'old_price' => '', 'color' => 'from-teal-50 via-cyan-50 to-sky-50', 'icon' => 'fa-seedling', 'icon_color' => 'text-teal-400', 'sale' => false, 'rating' => '4.6', 'sold' => '720'],
-                ];
-                @endphp
-
-                @foreach($bestsellingBooks as $idx => $book)
-                <div class="book-card-v2 group cursor-pointer bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
-                    <div class="relative bg-gradient-to-br {{ $book['color'] }} p-6 md:p-8 aspect-[3/4] flex items-center justify-center overflow-hidden">
-                        @if($book['sale'])
+                @foreach($books->skip(4)->take(4) as $idx => $book)
+                <a href="{{ route('shop.show', $book->slug) }}" class="book-card-v2 group cursor-pointer bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                    <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 aspect-[3/4] flex items-center justify-center overflow-hidden">
+                        @if($book->old_price)
                         <span class="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold px-3 py-1.5 rounded-xl shadow-md z-10 shimmer">
                             <i class="fas fa-bolt mr-1"></i>SALE
                         </span>
                         @endif
                         <!-- Rank badge -->
                         <span class="absolute top-3 right-3 w-8 h-8 bg-gray-900 text-white text-xs font-bold rounded-lg flex items-center justify-center shadow-md">#{{ $idx + 1 }}</span>
-                        <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full border border-current opacity-5"></div>
-                        <div class="absolute -bottom-4 -left-4 w-16 h-16 rounded-full border border-current opacity-5"></div>
-                        <i class="fas {{ $book['icon'] }} text-7xl {{ $book['icon_color'] }} opacity-30 book-cover-icon"></i>
+                        @if($book->cover_image)
+                            <img src="{{ asset('storage/' . $book->cover_image) }}" alt="{{ $book->title }}" class="absolute inset-0 w-full h-full object-cover">
+                        @else
+                            <i class="fas fa-book text-7xl text-gray-300 opacity-30"></i>
+                        @endif
                         <div class="add-cart-btn absolute bottom-4 left-4 right-4">
-                            <a href="{{ route('shop.index') }}" class="w-full bg-white/90 backdrop-blur-sm text-gray-900 hover:bg-primary hover:text-white text-xs font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition shadow-lg">
+                            <span class="w-full bg-white/90 backdrop-blur-sm text-gray-900 hover:bg-primary hover:text-white text-xs font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition shadow-lg">
                                 <i class="fas fa-eye text-[10px]"></i> Lihat Detail
-                            </a>
+                            </span>
                         </div>
                     </div>
                     <div class="p-4 md:p-5">
                         <div class="flex items-center justify-between mb-1.5">
-                            <p class="text-[11px] text-gray-400 font-medium uppercase tracking-wide">{{ $book['author'] }}</p>
-                            <span class="text-[10px] text-gray-400 font-medium"><i class="fas fa-fire text-orange-400"></i> {{ $book['sold'] }} sold</span>
+                            <p class="text-[11px] text-gray-400 font-medium uppercase tracking-wide">{{ $book->author }}</p>
                         </div>
-                        <h3 class="text-sm font-semibold text-gray-900 mb-3 leading-snug line-clamp-2 group-hover:text-primary transition">{{ $book['title'] }}</h3>
+                        <h3 class="text-sm font-semibold text-gray-900 mb-3 leading-snug line-clamp-2 group-hover:text-primary transition">{{ $book->title }}</h3>
                         <div class="flex items-center justify-between pt-2 border-t border-gray-50">
                             <div>
-                                @if($book['old_price'])
-                                <span class="text-[11px] text-gray-400 line-through block">{{ $book['old_price'] }}</span>
+                                @if($book->old_price)
+                                <span class="text-[11px] text-gray-400 line-through block">Rp {{ number_format($book->old_price, 0, ',', '.') }}</span>
                                 @endif
-                                <span class="text-sm font-bold text-primary">{{ $book['price'] }}</span>
+                                <span class="text-sm font-bold text-primary">Rp {{ number_format($book->price, 0, ',', '.') }}</span>
                             </div>
                             <div class="flex items-center gap-1">
                                 <i class="fas fa-star text-amber-400 text-[9px]"></i>
-                                <span class="text-[11px] font-semibold text-gray-600">{{ $book['rating'] }}</span>
+                                <span class="text-[11px] font-semibold text-gray-600">{{ $book->category->name ?? '' }}</span>
                             </div>
                         </div>
                     </div>
-                </div>
+                </a>
                 @endforeach
             </div>
         </div>
@@ -452,7 +433,7 @@
                 <p class="text-primary font-semibold text-sm mb-2 flex items-center justify-center gap-2">
                     <span class="w-8 h-px bg-primary/40"></span> Testimoni <span class="w-8 h-px bg-primary/40"></span>
                 </p>
-                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-gray-900">Apa Kata Pelanggan Kami</h2>
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">Apa Kata Pelanggan Kami</h2>
                 <p class="text-gray-400 text-sm mt-3 max-w-md mx-auto">Dipercaya oleh ribuan pembaca di seluruh Indonesia</p>
             </div>
 
@@ -502,7 +483,7 @@
                     <p class="text-primary font-semibold text-sm mb-3 flex items-center gap-2">
                         <span class="w-10 h-px bg-primary"></span> Koleksi Buku Online
                     </p>
-                    <h2 class="font-playfair text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-gray-900 leading-tight mb-6">
+                    <h2 class="text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-gray-900 leading-tight mb-6">
                         Perpustakaan Buku<br>Terbesar di Indonesia
                     </h2>
                     <p class="text-gray-500 mb-8 leading-relaxed text-base">Akses jutaan judul buku dari berbagai genre, penerbit, dan bahasa. Semua di satu tempat dengan pengalaman belanja yang menyenangkan.</p>
@@ -595,7 +576,7 @@
                     <p class="text-primary font-semibold text-sm mb-2 flex items-center gap-2">
                         <span class="w-8 h-px bg-primary"></span> Artikel Terbaru
                     </p>
-                    <h2 class="font-playfair text-3xl md:text-4xl font-bold text-gray-900">Baca Jurnal Kami</h2>
+                    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">Baca Jurnal Kami</h2>
                     <p class="text-gray-400 text-sm mt-2 max-w-md">Tips, rekomendasi, dan inspirasi dunia literasi</p>
                 </div>
                 <a href="#" class="hidden sm:inline-flex items-center gap-2 bg-gray-900 text-white hover:bg-primary px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-300 shadow-sm hover:shadow-lg group">
@@ -650,7 +631,7 @@
                     <div class="w-16 h-16 bg-gradient-to-br from-primary/30 to-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-7 border border-primary/20">
                         <i class="fas fa-paper-plane text-primary text-xl"></i>
                     </div>
-                    <h2 class="font-playfair text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-5 leading-tight">
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-5 leading-tight">
                         Mulai Petualangan<br>Membaca Anda
                     </h2>
                     <p class="text-gray-400 max-w-xl mx-auto mb-10 text-base leading-relaxed">Dapatkan akses ke koleksi buku terlengkap dan temukan inspirasi baru setiap hari bersama WellBooks Library.</p>

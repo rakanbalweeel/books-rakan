@@ -58,6 +58,13 @@ class OrderController extends Controller
                 ->with('error', 'Status tidak bisa diubah ke ' . $validated['status'] . '.');
         }
 
+        // Restore stock when order is cancelled
+        if ($validated['status'] === 'cancelled') {
+            foreach ($order->items as $item) {
+                $item->book->increment('stock', $item->quantity);
+            }
+        }
+
         $order->update($validated);
 
         return redirect()->back()

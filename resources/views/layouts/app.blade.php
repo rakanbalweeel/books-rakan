@@ -7,7 +7,7 @@
     <title>@yield('title', 'WellBooks') - Perpustakaan Toko Buku Online</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=playfair-display:400,500,600,700,800&family=poppins:300,400,500,600,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700,800|plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <script>
@@ -15,8 +15,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        'playfair': ['Playfair Display', 'serif'],
-                        'poppins': ['Poppins', 'sans-serif'],
+                        'jakarta': ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
                     },
                     colors: {
                         'primary': '#E23E32',
@@ -31,13 +31,14 @@
     </script>
     <style>
         html { scroll-behavior: smooth; }
-        body { font-family: 'Poppins', sans-serif; }
+        * { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+        body { -webkit-font-smoothing: antialiased; }
         .nav-link { position: relative; }
         .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #E23E32; transition: width 0.3s ease; border-radius: 2px; }
         .nav-link:hover::after { width: 100%; }
         .nav-link:hover { color: #E23E32; }
         .btn-primary { background: linear-gradient(135deg, #E23E32, #C62828); transition: all 0.3s ease; }
-        .btn-primary:hover { background: linear-gradient(135deg, #C62828, #a01f1f); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(226, 62, 50, 0.35); }
+        .btn-primary:hover { background: linear-gradient(135deg, #C62828, #a01f1f); transform: translateY(-1px); box-shadow: 0 8px 25px rgba(226, 62, 50, 0.35); }
         .btn-outline { border: 2px solid #E23E32; color: #E23E32; transition: all 0.3s ease; }
         .btn-outline:hover { background: #E23E32; color: white; transform: translateY(-2px); }
         .book-card { transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
@@ -51,7 +52,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="antialiased bg-white font-poppins">
+<body class="antialiased bg-white">
 
     <!-- Top Bar -->
     <div class="bg-dark text-white py-2.5 text-sm">
@@ -82,7 +83,7 @@
                         <i class="fas fa-book-open text-white text-sm"></i>
                     </div>
                     <div>
-                        <span class="font-playfair text-xl font-bold text-gray-900 leading-none block">WellBooks</span>
+                        <span class="text-xl font-extrabold text-gray-900 leading-none block tracking-tight">WellBooks</span>
                         <span class="text-[9px] font-medium text-gray-400 tracking-[0.2em] uppercase">Library</span>
                     </div>
                 </a>
@@ -130,7 +131,7 @@
                         <a href="{{ route('login') }}" class="hidden sm:inline-flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-primary transition px-3 py-2">
                             Masuk
                         </a>
-                        <a href="{{ route('register') }}" class="hidden sm:inline-flex btn-primary text-white px-5 py-2 rounded-lg font-medium text-sm">
+                        <a href="{{ route('register') }}" class="hidden sm:inline-flex btn-primary text-white px-5 py-2 rounded-xl font-semibold text-sm">
                             Daftar
                         </a>
                     @endauth
@@ -208,7 +209,7 @@
                         <div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-dark rounded-xl flex items-center justify-center">
                             <i class="fas fa-book-open text-white text-sm"></i>
                         </div>
-                        <span class="font-playfair text-xl font-bold text-white">WellBooks</span>
+                        <span class="text-xl font-extrabold text-white tracking-tight">WellBooks</span>
                     </a>
                     <p class="text-sm text-gray-500 leading-relaxed mb-6">Toko buku online terpercaya yang menyediakan berbagai macam buku berkualitas dengan harga terjangkau.</p>
                     <div class="space-y-2.5 text-sm">

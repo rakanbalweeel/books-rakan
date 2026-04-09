@@ -24,7 +24,7 @@
         <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-primary/20 text-primary px-4 py-1.5 rounded-full text-xs font-semibold mb-6 shadow-sm">
             <i class="fas fa-info-circle"></i> Tentang WellBooks
         </div>
-        <h1 class="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-5">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 mb-5">
             Tentang <span class="text-gradient">Kami</span>
         </h1>
         <p class="text-gray-500 max-w-2xl mx-auto text-base leading-relaxed">WellBooks Library adalah toko buku online terpercaya yang berkomitmen menyediakan buku-buku berkualitas untuk semua pembaca di Indonesia.</p>
@@ -76,7 +76,7 @@
                 <p class="text-primary font-semibold text-sm mb-3 flex items-center gap-2">
                     <span class="w-8 h-px bg-primary"></span> Cerita Kami
                 </p>
-                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-gray-900 mb-6 leading-tight">Membawa Dunia Buku Lebih Dekat Kepada Anda</h2>
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 mb-6 leading-tight">Membawa Dunia Buku Lebih Dekat Kepada Anda</h2>
                 <p class="text-gray-500 leading-relaxed mb-4">
                     WellBooks Library didirikan dengan visi sederhana: memberikan akses mudah ke buku-buku berkualitas dari seluruh dunia.
                     Kami percaya bahwa membaca adalah jendela dunia, dan setiap orang berhak mendapatkan buku yang tepat.
@@ -115,7 +115,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-14">
             <p class="text-primary font-semibold text-sm mb-2">Perjalanan Kami</p>
-            <h2 class="font-playfair text-3xl md:text-4xl font-bold text-gray-900 mb-3">Milestone WellBooks</h2>
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">Milestone WellBooks</h2>
             <p class="text-gray-500 max-w-xl mx-auto text-sm">Dari awal yang sederhana hingga menjadi toko buku online terpercaya</p>
         </div>
 
@@ -152,7 +152,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-14">
             <p class="text-primary font-semibold text-sm mb-2">Keunggulan Kami</p>
-            <h2 class="font-playfair text-3xl md:text-4xl font-bold text-gray-900 mb-3">Mengapa Memilih WellBooks?</h2>
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">Mengapa Memilih WellBooks?</h2>
             <p class="text-gray-500 max-w-xl mx-auto text-sm">Kami menawarkan pengalaman belanja buku terbaik dengan berbagai keuntungan</p>
         </div>
 
@@ -192,7 +192,7 @@
                 <p class="text-primary font-semibold text-sm mb-3 flex items-center gap-2">
                     <span class="w-8 h-px bg-primary"></span> Tim Kami
                 </p>
-                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-gray-900 mb-6 leading-tight">Didukung Oleh Tim yang Berdedikasi</h2>
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 mb-6 leading-tight">Didukung Oleh Tim yang Berdedikasi</h2>
                 <p class="text-gray-500 leading-relaxed mb-6">Tim WellBooks terdiri dari para pecinta buku yang berdedikasi untuk memberikan pengalaman terbaik bagi setiap pelanggan. Kami bekerja keras setiap hari untuk memastikan buku yang tepat sampai ke tangan yang tepat.</p>
                 <div class="flex items-center gap-6">
                     <div class="flex -space-x-3">
@@ -251,7 +251,7 @@
                 <div class="w-14 h-14 bg-primary/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
                     <i class="fas fa-paper-plane text-primary text-xl"></i>
                 </div>
-                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-white mb-4">Mulai Petualangan Membaca Anda</h2>
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-4">Mulai Petualangan Membaca Anda</h2>
                 <p class="text-gray-400 max-w-xl mx-auto mb-8">Dapatkan akses ke koleksi buku terlengkap dan temukan inspirasi baru setiap hari bersama WellBooks Library.</p>
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <a href="{{ route('shop.index') }}" class="btn-primary text-white px-8 py-3.5 rounded-xl font-semibold text-sm inline-flex items-center gap-2">

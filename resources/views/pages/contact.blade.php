@@ -19,7 +19,7 @@
         <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-primary/20 text-primary px-4 py-1.5 rounded-full text-xs font-semibold mb-6 shadow-sm">
             <i class="fas fa-headset"></i> Hubungi WellBooks
         </div>
-        <h1 class="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-5">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 mb-5">
             Hubungi <span class="text-gradient">Kami</span>
         </h1>
         <p class="text-gray-500 max-w-2xl mx-auto text-base leading-relaxed">Punya pertanyaan atau saran? Kirimkan pesan kepada kami dan tim kami akan segera merespons.</p>
@@ -38,7 +38,7 @@
                             <i class="fas fa-pen-to-square text-primary"></i>
                         </div>
                         <div>
-                            <h2 class="font-playfair text-2xl font-bold text-gray-900">Kirim Pesan</h2>
+                            <h2 class="text-2xl font-extrabold tracking-tight text-gray-900">Kirim Pesan</h2>
                             <p class="text-xs text-gray-400">Isi formulir di bawah ini</p>
                         </div>
                     </div>
@@ -168,7 +168,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
             <p class="text-primary font-semibold text-sm mb-2">FAQ</p>
-            <h2 class="font-playfair text-3xl md:text-4xl font-bold text-gray-900 mb-3">Pertanyaan Umum</h2>
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">Pertanyaan Umum</h2>
             <p class="text-gray-500 max-w-xl mx-auto text-sm">Jawaban untuk pertanyaan yang sering diajukan</p>
         </div>
 

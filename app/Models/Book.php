@@ -26,12 +26,27 @@ class Book extends Model
         parent::boot();
         static::creating(function ($book) {
             if (empty($book->slug)) {
-                $book->slug = Str::slug($book->title);
+                $book->slug = static::generateUniqueSlug($book->title);
             }
         });
         static::updating(function ($book) {
-            $book->slug = Str::slug($book->title);
+            if ($book->isDirty('title')) {
+                $book->slug = static::generateUniqueSlug($book->title, $book->id);
+            }
         });
+    }
+
+    public static function generateUniqueSlug(string $title, ?int $ignoreId = null): string
+    {
+        $slug = Str::slug($title);
+        $original = $slug;
+        $count = 1;
+
+        while (static::where('slug', $slug)->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))->exists()) {
+            $slug = $original . '-' . $count++;
+        }
+
+        return $slug;
     }
 
     public function category()

@@ -36,6 +36,15 @@ class CheckoutController extends Controller
             'notes' => 'nullable|string|max:500',
         ]);
 
+        // Check if phone is already used by another user
+        $phoneUsedByOther = Order::where('phone', $validated['phone'])
+            ->where('user_id', '!=', Auth::id())
+            ->exists();
+
+        if ($phoneUsedByOther) {
+            return back()->withErrors(['phone' => 'Nomor telepon ini sudah digunakan oleh pengguna lain.'])->withInput();
+        }
+
         $cart = Cart::where('user_id', Auth::id())->with('items.book')->first();
 
         if (!$cart || $cart->items->isEmpty()) {
@@ -121,6 +130,15 @@ class CheckoutController extends Controller
             'phone' => 'required|string|max:20',
             'notes' => 'nullable|string|max:500',
         ]);
+
+        // Check if phone is already used by another user
+        $phoneUsedByOther = Order::where('phone', $validated['phone'])
+            ->where('user_id', '!=', Auth::id())
+            ->exists();
+
+        if ($phoneUsedByOther) {
+            return back()->withErrors(['phone' => 'Nomor telepon ini sudah digunakan oleh pengguna lain.'])->withInput();
+        }
 
         if ($book->stock < $validated['quantity']) {
             return back()->with('error', "Stok buku \"{$book->title}\" tidak mencukupi. Tersedia: {$book->stock}");

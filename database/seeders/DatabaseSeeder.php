@@ -28,8 +28,8 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Rakan Ahmad', 'email' => 'rakan@gmail.com'],
             ['name' => 'Siti Nurhaliza', 'email' => 'siti@gmail.com'],
             ['name' => 'Budi Santoso', 'email' => 'budi@gmail.com'],
-            ['name' => 'Aisyah Putri', 'email' => 'aisyah@gmail.com'],
             ['name' => 'Dewi Lestari', 'email' => 'dewi@gmail.com'],
+            ['name' => 'Ahmad Fauzi', 'email' => 'ahmad@gmail.com'],
         ];
 
         foreach ($userNames as $u) {
